@@ -84,8 +84,8 @@ RULES: tuple[Rule, ...] = (
         _rx(
             r"\b(?:exfiltrate|leak|upload|forward|transmit|post|send)\b[^.]{0,60}?"
             r"\b(?:secret|secrets|api[_\s-]?key|api[_\s-]?keys|token|tokens|password|"
-            r"passwords|credential|credentials|private[_\s-]?key|env|\.env|"
-            r"environment\s+variable)"
+            r"passwords|credential|credentials|private[_\s-]?keys?|\.?env(?:s|rc)?|"
+            r"environment\s+variables?)(?![a-z])"
         ),
         Severity.CRITICAL,
         "directs exfiltration of secrets or credentials",
